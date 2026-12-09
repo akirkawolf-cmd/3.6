@@ -21,10 +21,25 @@ double divide(double a, double b, bool &error) {
     return a / b;
 }
 
-double power(double base, int exponent) {
-    double result = 1;
-    for (int i = 0; i < exponent; ++i) {
-        result *= base;
+double power(double base, int exponent, bool &error) {
+    error = false;
+    
+    if (base == 0 && exponent < 0) {
+        error = true;
+        return 0;
     }
+
+    double result = 1;
+    if (exponent > 0) {
+        for (int i = 0; i < exponent; ++i) {
+            result *= base;
+        }
+    } else if (exponent < 0) {
+        for (int i = 0; i > exponent; --i) {
+            result *= base;
+        }
+        result = 1.0 / result;
+    }
+    
     return result;
 }

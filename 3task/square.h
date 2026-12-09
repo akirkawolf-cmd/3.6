@@ -6,6 +6,7 @@
 class Square : public Rectangle {
 public:
     Square(int a);
+    void print() const override;
 };
 
 #endif

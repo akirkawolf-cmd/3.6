@@ -13,7 +13,7 @@ int main() {
     std::cout << "Введите второе число: ";
     std::cin >> b;
 
-    std::cout << "Выберите операцию (1 - сложение, 2 вычитание, "
+    std::cout << "Выберите операцию (1 - сложение, 2 - вычитание, "
               << "3 - умножение, 4 - деление, 5 - возведение в степень): ";
     std::cin >> operation;
 
@@ -38,10 +38,16 @@ int main() {
             }
             break;
         }
-        case 5:
-            std::cout << a << " в степени " << static_cast<int>(b)
-                      << " = " << power(a, static_cast<int>(b)) << std::endl;
+        case 5: {
+            int exp = static_cast<int>(b);
+            double result = power(a, exp, error);
+            if (error) {
+                std::cout << "Ошибка: ноль в отрицательной степени не определён!" << std::endl;
+            } else {
+                std::cout << a << " в степени " << exp << " = " << result << std::endl;
+            }
             break;
+        }
         default:
             std::cout << "Неверный номер операции!" << std::endl;
             break;

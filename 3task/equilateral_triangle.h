@@ -6,6 +6,7 @@
 class EquilateralTriangle : public Triangle {
 public:
     EquilateralTriangle(int a);
+    void print() const override;
 };
 
 #endif

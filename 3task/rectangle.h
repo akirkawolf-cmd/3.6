@@ -6,6 +6,7 @@
 class Rectangle : public Quadrilateral {
 public:
     Rectangle(int a, int b);
+    void print() const override;
 };
 
 #endif
